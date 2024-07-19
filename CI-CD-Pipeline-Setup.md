@@ -2,7 +2,7 @@
 
 #### Introduction
 
-This page provides an overview and step-by-step guide for setting up a CI/CD pipeline for a Next.js boilerplate application using GitHub Actions. The pipeline includes Dockerizing the application, hosting it on an Ubuntu server, and using NGINX for load balancing and Certbot for SSL maintenance.
+This page provides an overview and step-by-step guide for setting up a CI/CD pipeline for a Next.js application using GitHub Actions. The pipeline includes Dockerizing the application, hosting it on an Ubuntu server, and using NGINX for load balancing and Certbot for SSL maintenance.
 
 #### GitHub Actions Workflow
 
