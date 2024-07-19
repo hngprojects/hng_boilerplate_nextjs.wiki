@@ -1,6 +1,6 @@
 ### Pages
 
-- [CI/CD Pipeline Setup](#cicd-pipeline-setup)
-- [Deployment Process](#deployment-process)
-- [Branching Strategy](#branching-strategy)
-- [Maintenance](#maintenance)
+- [CI/CD Pipeline Setup](https://github.com/hngprojects/hng_boilerplate_nextjs/wiki/CI-CD-Pipeline-Setup)
+- [Deployment Process](https://github.com/hngprojects/hng_boilerplate_nextjs/wiki/Deployment-Process)
+- [Branching Strategy](https://github.com/hngprojects/hng_boilerplate_nextjs/wiki/Branching-Strategy)
+- [Maintenance](https://github.com/hngprojects/hng_boilerplate_nextjs/wiki/Maintenance)
