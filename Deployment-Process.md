@@ -12,4 +12,4 @@
 
 #### Ensuring Uptime
 
-We aim for 99% uptime by using a robust deployment strategy with Docker and NGINX. Our `docker-compose` file is configured to spin up two containers during the build process. When changes are pushed to the main branch, the server remains operational as the previous container continues running until the new build is complete. Once the build is finished, the old container is detached, and the newly created one takes over. Additionally, we use NGINX for load balancing to ensure that no single container is overwhelmed, thereby maintaining high availability and performance.
+The team planned for 99% uptime by utilizing a docker-compose file to spin up two containers during the build. A change pushed to the main branch does not take down the server but keeps the previous running container active until the build completes. The old container is then detached, and the newly created one is used. NGINX is used for load balancing to ensure one container is not overwhelmed, thereby maintaining high availability and performance.
