@@ -2,7 +2,7 @@
 
 #### Introduction
 
-This page provides an overview and step-by-step guide for setting up a CI/CD pipeline for a Next.js application using GitHub Actions. The pipeline includes Dockerizing the application, hosting it on an Ubuntu server, and using NGINX for load balancing and Certbot for SSL maintenance.
+This page provides an overview and step-by-step guide for setting up a CI/CD pipeline for the Next.js application using GitHub Actions. The pipeline includes using a script for Dockerizing the application and hosting it on an Ubuntu server.
 
 #### GitHub Actions Workflow
 
@@ -93,4 +93,4 @@ The `pnpm build` command will build the Next.js application, preparing it for de
 
 #### Deployment Steps
 
-The deployment process uses an SSH action to run a deployment script (deploy_dev.sh) on the server. The script handles Dockerizing the application, setting up NGINX for load balancing, and configuring Certbot for SSL.
+The deployment process uses an SSH action to run a deployment script (deploy_dev.sh) on the server. The script handles building the application using docker-compose and bringing them live. 
