@@ -78,14 +78,14 @@ jobs:
 
 #### Secrets Configuration
 
-In your GitHub repository, navigate to **Settings** > **Secrets** and add the following secrets:
+In the GitHub repository, navigate to **Settings** > **Secrets** and add the following secrets:
 - `HOST`: Your server's IP address or hostname.
 - `USERNAME`: Your SSH username.
 - `PASSWORD`: Your SSH password.
 
 #### Running Tests
 
-Ensure all existing unit and integration tests are executed against the build to maintain code quality.
+All existing unit and integration tests are executed against the build to maintain code quality.
 
 #### Building the Application
 
@@ -93,4 +93,4 @@ The `pnpm build` command will build the Next.js application, preparing it for de
 
 #### Deployment Steps
 
-The deployment process uses an SSH action to run a deployment script (`deploy_dev.sh`) on your server. Ensure the script handles Dockerizing the application, setting up NGINX for load balancing, and configuring Certbot for SSL.
+The deployment process uses an SSH action to run a deployment script (deploy_dev.sh) on the server. The script handles Dockerizing the application, setting up NGINX for load balancing, and configuring Certbot for SSL.
