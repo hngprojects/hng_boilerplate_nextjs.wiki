@@ -8,6 +8,3 @@ Welcome to the CI/CD Setup for Next.js Application Wiki. This documentation cove
 - [Deployment Process](#deployment-process)
 - [Branching Strategy](#branching-strategy)
 - [Maintenance](#maintenance)
-
----
-
