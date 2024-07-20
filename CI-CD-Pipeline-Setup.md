@@ -6,15 +6,17 @@ This page provides an overview and step-by-step guide for setting up a CI/CD pip
 
 #### GitHub Actions Workflow
 
-Create a `.github/workflows/ci-cd.yml` file in your repository with the following content:
+We created CI/CD pipelines for all environments (dev, staging, and production)
+
+An example of our Staging CI/CD Pipeline:
 
 ```yaml
-name: Development CI/CD Pipeline
+name: Staging CI/CD Pipeline
 
 on:
   push:
     branches:
-      - dev
+      - staging
     paths-ignore:
       - .github/workflows/**
 
@@ -65,14 +67,14 @@ jobs:
     needs: build
 
     steps:
-      - name: Deploy to dev environment
+      - name: Deploy to staging environment
         uses: appleboy/ssh-action@v1.0.3
         with:
           host: ${{ secrets.HOST }}
           username: ${{ secrets.USERNAME }}
           password: ${{ secrets.PASSWORD }}
           script: |
-            ./deploy_dev.sh
+            ./deploy_staging.sh next
 ```
 
 
@@ -93,4 +95,4 @@ The `pnpm build` command will build the Next.js application, preparing it for de
 
 #### Deployment Steps
 
-The deployment process uses an SSH action to run a deployment script (deploy_dev.sh) on the server. The script handles building the application using docker-compose and bringing them live. 
+The deployment process uses an SSH action to run a deployment script (deploy_staging.sh) on the server. The script handles building the application using docker-compose and bringing them live. 
