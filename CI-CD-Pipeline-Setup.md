@@ -95,4 +95,4 @@ The `pnpm build` command will build the Next.js application, preparing it for de
 
 #### Deployment Steps
 
-The deployment process uses an SSH action to run a deployment script (deploy_staging.sh) on the server. The script handles building the application using docker-compose and bringing them live. 
+The deployment process uses an SSH action to run a staging script (deploy_staging.sh) on the server. The script handles building the application using docker-compose and bringing them live. 
