@@ -3,11 +3,12 @@
 #### DNS Configuration
 
 1. **Configure DNS Records**:
-   - Set up DNS records for `dev.domain-name.com` and `domain.com` to point to your server.
+   - We set up DNS records for `deployment.nextjs.boilerplate.hng.tech`, `staging.nextjs.boilerplate.hng.tech`, and `nextjs.boilerplate.hng.tech` to point to your server.
 
 #### Accessing Deployed Projects
 
-- **Development Environment**: Accessible at [http://dev.domain-name.com](http://dev.domain-name.com)
+- **Development Environment**: Accessible at [https://deployment.nextjs.boilerplate.hng.tech/](https://deployment.nextjs.boilerplate.hng.tech/)
+- **Staging Environment**: Accessible at [https://staging.nextjs.boilerplate.hng.tech/](https://staging.nextjs.boilerplate.hng.tech/)
 - **Production Environment**: Accessible at [https://nextjs.boilerplate.hng.tech/](https://nextjs.boilerplate.hng.tech/)
 
 #### Ensuring Uptime
