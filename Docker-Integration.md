@@ -3,7 +3,7 @@
 #### Project Structure
 
 - **Docker Directory**: Integrated a `docker` directory within the root of the Next.js application.
-- **Subdirectories**: Created separate subdirectories for development and production environments:
+- **Subdirectories**: Created separate subdirectories for development, staging, and production environments:
   - `docker/development`
   - `docker/staging`
   - `docker/production`
