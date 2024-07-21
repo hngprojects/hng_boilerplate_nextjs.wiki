@@ -7,9 +7,9 @@
 
 #### Accessing Deployed Projects
 
-- **Development Environment**: Accessible at [https://deployment.nextjs.boilerplate.hng.tech/](https://deployment.nextjs.boilerplate.hng.tech/)
-- **Staging Environment**: Accessible at [https://staging.nextjs.boilerplate.hng.tech/](https://staging.nextjs.boilerplate.hng.tech/)
-- **Production Environment**: Accessible at [https://nextjs.boilerplate.hng.tech/](https://nextjs.boilerplate.hng.tech/)
+- **Development Environment**: Accessible at [Development](https://deployment.nextjs.boilerplate.hng.tech/)
+- **Staging Environment**: Accessible at [Staging](https://staging.nextjs.boilerplate.hng.tech/)
+- **Production Environment**: Accessible at [Production](https://nextjs.boilerplate.hng.tech/)
 
 #### Ensuring Uptime
 
