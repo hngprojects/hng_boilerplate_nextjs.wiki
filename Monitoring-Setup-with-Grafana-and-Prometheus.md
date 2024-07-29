@@ -106,6 +106,7 @@ sudo systemctl start grafana-server
 ```sh
 sudo useradd --no-create-home --shell /bin/false grafana
 ```
+![Create a Grafana Users](https://drive.google.com/file/d/13fM_AKV92MkSDskU5RZg7W4IrFbHTYpo/view?usp=sharing)
 **Set Up Directories and Permissions:**
 ```sh
 sudo chown grafana:grafana /usr/local/grafana
@@ -187,6 +188,7 @@ sudo systemctl start node_exporter
   * Navigate to Configuration > Data Sources > Add data source.
   * Select Prometheus and set the URL to http://localhost:9090. Click Save & Test.
 
+
 **Import Node Exporter Dashboard**:
 
   * In Grafana, go to the Dashboards page.
@@ -199,12 +201,18 @@ sudo systemctl start node_exporter
   * In Grafana, click the “+” icon and select “Dashboard”.
   * Click “Add new panel” to begin creating visualizations.
 
+![Create New Dashboard](https://drive.google.com/file/d/1sR5ZpVG2hNYqLmmFBAEsAMi1z-QTftXH/view?usp=sharing)
+
 **Configure Panels**:
   * Set Prometheus as the data source.
   * Use Prometheus queries to visualize application metrics (e.g., request rates, error rates).
 
+![Configure Prometheus for Query](https://drive.google.com/file/d/1D1MV-6Q2VWbaCNsHbHCc2luaXReHt_xU/view?usp=sharing)
+
 **Save Dashboard**:
   * Click the Save dashboard icon, name it, and click Save.
+
+![Dashboard View & Metrics](https://drive.google.com/file/d/1maW8n8ott3GxuK-cDsQZ7tFIw3rlt8Ra/view?usp=sharing)
 
 ## Configuring Alerting
 ### Configuring Alert Manager
