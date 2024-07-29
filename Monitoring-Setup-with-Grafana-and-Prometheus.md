@@ -70,4 +70,85 @@ sudo chown prometheus:prometheus /var/lib/prometheus
 sudo cp prometheus.yml /etc/prometheus/
 sudo chown prometheus:prometheus /etc/prometheus/prometheus.yml
 ```
+7. **Create a Systemd Service File**:
+```sh
+[Unit]
+Description=Prometheus
+After=network.target
 
+[Service]
+User=prometheus
+Group=prometheus
+ExecStart=/usr/local/prometheus/prometheus --config.file=/etc/prometheus/prometheus.yml --storage.tsdb.path=/var/lib/prometheus/
+
+[Install]
+WantedBy=multi-user.target
+
+```
+8. **Enable and Start Prometheus**:
+```sh
+sudo systemctl daemon-reload
+sudo systemctl enable prometheus
+sudo systemctl start prometheus
+```
+## Grafana Installation
+### Download and Install Grafana:
+```sh
+sudo apt-get install -y apt-transport-https software-properties-common
+sudo add-apt-repository "deb https://packages.grafana.com/oss/deb stable main"
+wget -q -O - https://packages.grafana.com/gpg.key | sudo apt-key add -
+sudo apt-get update
+sudo apt-get install grafana
+sudo systemctl enable grafana-server
+sudo systemctl start grafana-server
+```
+**Create a Grafana User**:
+```sh
+sudo useradd --no-create-home --shell /bin/false grafana
+```
+**Set Up Directories and Permissions:**
+```sh
+sudo chown grafana:grafana /usr/local/grafana
+```
+**Create a Systemd Service File**:
+```sh
+#!/bin/bash
+
+# Check if script is run as root
+if [ "$EUID" -ne 0 ]
+  then echo "Please run as root"
+  exit
+fi
+
+# Function to create user and group
+create_user_and_group() {
+    local name=$1
+    local home=$2
+    
+    # Create group if it doesn't exist
+    if ! getent group $name > /dev/null 2>&1; then
+        groupadd --system $name
+    fi
+
+    # Create user if it doesn't exist
+    if ! getent passwd $name > /dev/null 2>&1; then
+        useradd --system -g $name -d $home -s /sbin/nologin $name
+    fi
+
+    # Create home directory if it doesn't exist
+    if [ ! -d "$home" ]; then
+        mkdir -p $home
+        chown $name:$name $home
+    fi
+
+    echo "User and group '$name' created with home directory '$home'"
+}
+
+# Create users and groups
+create_user_and_group prometheus /var/lib/prometheus
+create_user_and_group grafana /var/lib/grafana
+create_user_and_group node_exporter /var/lib/node_exporter
+create_user_and_group alertmanager /var/lib/alertmanager
+
+echo "All users and groups have been created successfully."
+```
