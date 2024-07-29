@@ -113,42 +113,163 @@ sudo chown grafana:grafana /usr/local/grafana
 **Create a Systemd Service File**:
 ```sh
 #!/bin/bash
-
 # Check if script is run as root
 if [ "$EUID" -ne 0 ]
   then echo "Please run as root"
   exit
 fi
-
-# Function to create user and group
-create_user_and_group() {
-    local name=$1
-    local home=$2
-    
-    # Create group if it doesn't exist
-    if ! getent group $name > /dev/null 2>&1; then
-        groupadd --system $name
-    fi
-
-    # Create user if it doesn't exist
-    if ! getent passwd $name > /dev/null 2>&1; then
-        useradd --system -g $name -d $home -s /sbin/nologin $name
-    fi
-
-    # Create home directory if it doesn't exist
-    if [ ! -d "$home" ]; then
-        mkdir -p $home
-        chown $name:$name $home
-    fi
-
-    echo "User and group '$name' created with home directory '$home'"
-}
-
-# Create users and groups
-create_user_and_group prometheus /var/lib/prometheus
-create_user_and_group grafana /var/lib/grafana
-create_user_and_group node_exporter /var/lib/node_exporter
-create_user_and_group alertmanager /var/lib/alertmanager
-
-echo "All users and groups have been created successfully."
+# Create systemd service file for Prometheus
+cat > /etc/systemd/system/prometheus.service <<EOL
+[Unit]
+Description=Prometheus
+Wants=network-online.target
+After=network-online.target
+[Service]
+User=prometheus
+Group=prometheus
+Type=simple
+ExecStart=/usr/local/bin/prometheus \
+    --config.file /etc/prometheus/prometheus.yml \
+    --storage.tsdb.path /var/lib/prometheus/ \
+    --web.console.templates=/etc/prometheus/consoles \
+    --web.console.libraries=/etc/prometheus/console_libraries
+[Install]
+WantedBy=multi-user.target
+EOL
 ```
+**Enable and Start Grafana**:
+```sh
+sudo systemctl daemon-reload
+sudo systemctl enable grafana
+sudo systemctl start grafana
+```
+
+# Configuring the Monitoring Dashboards
+## Setting up a Server Metrics Dashboard
+### Install Node Exporter:
+
+Node Exporter is essential for collecting server metrics such as CPU usage, memory usage, disk I/O, and network traffic.
+```sh
+wget https://github.com/prometheus/node_exporter/releases/download/v1.3.1/node_exporter-1.3.1.linux-amd64.tar.gz
+tar xvfz node_exporter-*.tar.gz
+cd node_exporter-*
+sudo mv node_exporter /usr/local/bin/
+```
+**Create a Systemd Service File**:
+```sh
+ini
+
+
+[Unit]
+Description=Node Exporter
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+User=node_exporter
+Group=node_exporter
+Type=simple
+ExecStart=/usr/local/bin/node_exporter
+
+[Install]
+WantedBy=multi-user.target
+```
+**Enable and Start Node Exporter**:
+```sh
+sudo systemctl daemon-reload
+sudo systemctl enable node_exporter
+sudo systemctl start node_exporter
+
+```
+**Configure Grafana to Use Prometheus as a Data Source**:
+
+  * Access Grafana via your web browser (http://localhost:3000/).
+  * Navigate to Configuration > Data Sources > Add data source.
+  * Select Prometheus and set the URL to http://localhost:9090. Click Save & Test.
+
+**Import Node Exporter Dashboard**:
+
+  * In Grafana, go to the Dashboards page.
+  * Click the “+” icon and select “Import”.
+  * Enter Dashboard ID 1860 and click “Load”.
+  * Choose the Prometheus data source and click “Import”.
+
+### Setting up an Application Metrics Dashboard
+**Create a New Dashboard**:
+  * In Grafana, click the “+” icon and select “Dashboard”.
+  * Click “Add new panel” to begin creating visualizations.
+
+**Configure Panels**:
+  * Set Prometheus as the data source.
+  * Use Prometheus queries to visualize application metrics (e.g., request rates, error rates).
+
+**Save Dashboard**:
+  * Click the Save dashboard icon, name it, and click Save.
+
+## Configuring Alerting
+### Configuring Alert Manager
+**Install Alertmanager**:
+
+```sh
+wget https://github.com/prometheus/alertmanager/releases/download/v<version>/alertmanager-<version>.linux-amd64.tar.gz
+tar xvfz alertmanager-<version>.linux-amd64.tar.gz
+sudo mv alertmanager-<version>.linux-amd64/alertmanager /usr/local/bin/
+
+```
+**Create a Systemd Service File**:
+```sh
+[Unit]
+Description=Alertmanager
+After=network.target
+
+[Service]
+User=alertmanager
+ExecStart=/usr/local/bin/alertmanager --config.file=/etc/alertmanager/alertmanager.yml
+
+[Install]
+WantedBy=multi-user.target
+```
+**Enable and Start Alertmanager**:
+```sh
+sudo systemctl daemon-reload
+sudo systemctl enable alertmanager
+sudo systemctl start alertmanager
+```
+**Configure Alertmanager**:
+  * Edit /etc/alertmanager/alertmanager.yml to include your notification settings and alert routes.
+* Setting up Alerting on Grafana Dashboard
+
+**Create and Configure Alerts in Grafana**:
+  * Open the desired panel and click the Edit button.
+  * Navigate to the Alert tab and click “Create Alert”.
+  * Define conditions based on Prometheus queries (e.g., rate(myapp_request_count[1m]) > 100).
+
+**Configure Alert Evaluation and Frequency**:
+  * Set the evaluation interval (e.g., every minute) and the duration for which the alert condition must be met (e.g., 5 minutes).
+
+**Set Up Notification Channels**:
+  * Navigate to Alerting > Notification channels > New Channel.
+  * Configure the notification channel (e.g., Slack) with your webhook URL.
+
+**Link Alerts to Notification Channels**:
+  * In the alert configuration, associate the alert with the notification channel created.
+  * Data Retention and Access Control
+  * Configuring Data Retention
+
+**Set Data Retention in Prometheus**:
+  * Specify the data retention period in the Prometheus configuration or startup parameters (e.g., --storage.tsdb.retention.time=15d).
+
+**Update Prometheus Service File**:
+  * Ensure that the retention flag is included in the Prometheus service configuration.
+  * Configuring Access Control
+
+**Manage User Roles and Permissions in Grafana**:
+  * Log in to Grafana and navigate
+
+
+
+
+
+
+
+
