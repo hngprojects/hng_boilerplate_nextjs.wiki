@@ -266,9 +266,120 @@ sudo systemctl start alertmanager
 **Manage User Roles and Permissions in Grafana**:
   * Log in to Grafana and navigate
 
+**cAdvisor**
+**Installation file**
+```sh
+VERSION=v0.47.0  # This was the latest stable version as of my last update
+wget https://github.com/google/cadvisor/releases/download/$VERSION/cadvisor-$VERSION-linux-amd64
+chmod +x cadvisor-$VERSION-linux-amd64
+sudo mv cadvisor-$VERSION-linux-amd64 /usr/local/bin/cadvisor
+```
+**cAdvisor (/etc/systemd/system/cadvisor.service)**:
 
+```sh
+ini
 
+[Unit]
+Description=cAdvisor
+Wants=network-online.target
+After=network-online.target
 
+[Service]
+User=cadvisor
+Group=cadvisor
+Type=simple
+ExecStart=/usr/local/bin/cadvisor
+
+[Install]
+WantedBy=multi-user.target
+```
+**After creating these files, run the following commands**:
+```sh
+sudo systemctl daemon-reload
+sudo systemctl enable prometheus node_exporter cadvisor alertmanager
+sudo systemctl start prometheus node_exporter cadvisor alertmanager
+```
+
+**Note**: You'll need to create the appropriate users and groups (prometheus, node_exporter, cadvisor, alertmanager) and ensure proper permissions for directories and files.
+```sh
+here's the script I used to set the systemd
+#!/bin/bash
+# Check if script is run as root
+if [ "$EUID" -ne 0 ]
+  then echo "Please run as root"
+  exit
+fi
+# Create systemd service file for Prometheus
+cat > /etc/systemd/system/prometheus.service <<EOL
+[Unit]
+Description=Prometheus
+Wants=network-online.target
+After=network-online.target
+[Service]
+User=prometheus
+Group=prometheus
+Type=simple
+ExecStart=/usr/local/bin/prometheus \
+    --config.file /etc/prometheus/prometheus.yml \
+    --storage.tsdb.path /var/lib/prometheus/ \
+    --web.console.templates=/etc/prometheus/consoles \
+    --web.console.libraries=/etc/prometheus/console_libraries
+[Install]
+WantedBy=multi-user.target
+EOL
+# Create systemd service file for Node Exporter
+cat > /etc/systemd/system/node_exporter.service <<EOL
+[Unit]
+Description=Node Exporter
+Wants=network-online.target
+After=network-online.target
+[Service]
+User=node_exporter
+Group=node_exporter
+Type=simple
+ExecStart=/usr/local/bin/node_exporter
+[Install]
+WantedBy=multi-user.target
+EOL
+# Create systemd service file for cAdvisor
+cat > /etc/systemd/system/cadvisor.service <<EOL
+[Unit]
+Description=cAdvisor
+Wants=network-online.target
+After=network-online.target
+[Service]
+User=cadvisor
+Group=cadvisor
+Type=simple
+ExecStart=/usr/local/bin/cadvisor
+[Install]
+WantedBy=multi-user.target
+EOL
+# Create systemd service file for Alertmanager
+cat > /etc/systemd/system/alertmanager.service <<EOL
+[Unit]
+Description=Alertmanager
+Wants=network-online.target
+After=network-online.target
+[Service]
+User=alertmanager
+Group=alertmanager
+Type=simple
+ExecStart=/usr/local/bin/alertmanager \
+    --config.file=/etc/alertmanager/alertmanager.yml \
+    --storage.path=/var/lib/alertmanager
+[Install]
+WantedBy=multi-user.target
+EOL
+# Reload systemd to recognize new service files
+systemctl daemon-reload
+# Enable and start services
+systemctl enable prometheus node_exporter cadvisor alertmanager
+systemctl start prometheus node_exporter cadvisor alertmanager
+echo "Systemd service files have been created and services have been enabled and started."
+echo "Please ensure that you have created the necessary users and groups,"
+echo "and that the binary files and directories exist with proper permissions."
+```
 
 
 
