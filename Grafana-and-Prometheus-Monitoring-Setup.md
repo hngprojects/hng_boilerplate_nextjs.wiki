@@ -320,40 +320,63 @@ echo "and that the binary files and directories exist with proper permissions."
 
 ![image (6)](https://github.com/user-attachments/assets/3d7dae96-bc78-46b9-9a26-d4d5aa9a5ab9)
 
-
 ## Configuring Alerting
 ### Configuring Grafana Alerts
 
 **Create and Configure Alerts in Grafana**:
-  * Open the desired panel and click the Edit button.
-  * Navigate to the Alert tab and click “Create Alert”.
-  * Define conditions based on Prometheus queries (e.g., rate(myapp_request_count[1m]) > 100).
+  - Open the home menu bar and.
+  - Navigate to the Alert tab and click "Create Alert."
+  - Define conditions based on Prometheus queries (e.g., `rate(myapp_request_count[1m]) > 100`).
 
 **Configure Alert Evaluation and Frequency**:
-  * Set the evaluation interval (e.g., every minute) and the duration for which the alert condition must be met (e.g., 5 minutes).
+  - Set the evaluation interval (e.g., every minute) and the duration for which the alert condition must be met (e.g., 5 minutes).
 
 **Set Up Notification Channels**:
-  * Navigate to Alerting > Notification channels > New Channel.
-  * Configure the notification channel (e.g., Slack) with your webhook URL.
+  - Navigate to Alerting > Contact Points > Click `Add contact point` button.
+  - Configure the notification channel (e.g., Slack) with your webhook URL and other details.
 
 **Link Alerts to Notification Channels**:
-  * In the alert configuration, associate the alert with the notification channel created.
-  * Data Retention and Access Control
-  * Configuring Data Retention
+  - In the alert configuration, associate the alert with the notification channel created.
+
+**Managed Alerts and Notifications**:
+  - We configured Grafana managed alerts to notify the team via our Slack configuration webhook URL, which sends the alerts to the #devops-alerts channel.
+  - Alerts were created for Low Disk, High CPU, Container Down, and High Memory.
+![contact](https://github.com/user-attachments/assets/e93dee74-fc51-4613-9b41-1a8554b008ce)
+![alerts](https://github.com/user-attachments/assets/42fb609e-fb8b-446a-ac36-fa2fc6bddffa)
+
 
 ## Set Up Data Retention Policy
 **Set Data Retention in Prometheus**:
-  * Specify the data retention period in the Prometheus configuration or startup parameters (e.g., --storage.tsdb.retention.time=15d).
+  - By default, Prometheus has a data retention period of 15 days. We specified our data retention period to 30 days and set the maximum storage size to 5GB. This was achieved by adding the following flags: --storage.tsdb.retention.time=30d --storage.tsdb.retention.size=5GB. The updated service file looks like this:
+  
+  ```ini
+  [Unit]
+  Description=Prometheus
+  Wants=network-online.target
+  After=network-online.target
 
-**Update Prometheus Service File**:
-  * Ensure that the retention flag is included in the Prometheus service configuration.
-  * Configuring Access Control
+  [Service]
+  User=prometheus
+  ExecStart=/usr/local/bin/prometheus \
+    --config.file /etc/prometheus/prometheus.yml \
+    --storage.tsdb.path /var/lib/prometheus/ \
+    --storage.tsdb.retention.time=30d \
+    --storage.tsdb.retention.size=5GB
+  Restart=always
 
-**Manage User Roles and Permissions in Grafana**:
-  * Log in to Grafana and navigate
+  [Install]
+  WantedBy=multi-user.target
+  ```
+![30 07 2024_02 10 13_rec_720](https://github.com/user-attachments/assets/97b4e970-96d7-40df-ac3e-b972652dda1b)
 
+![30 07 2024_02 05 56_rec_720](https://github.com/user-attachments/assets/4b156a5f-a735-460f-98fd-3d4dd2c7a8b2)
 
+## Manage User Roles and Permissions in Grafana
+**User Roles and Permissions in Grafana**:
+  - Log in to Grafana and navigate to the home menu bar. Expand the Administration section to create a team or add users.
+  - We created a team called FE DevOps and added our team members to the team.
+  - Team leads were given admin access, while other members were assigned viewer access.
 
-
+![image_720](https://github.com/user-attachments/assets/306e6568-e06d-4153-aa03-38637e9a6ed0)
 
 
