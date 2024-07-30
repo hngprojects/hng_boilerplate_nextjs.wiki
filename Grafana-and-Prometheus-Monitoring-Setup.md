@@ -23,20 +23,9 @@ This documentation provides a comprehensive guide on setting up Grafana and Prom
 # Table of Contents
 
 1. [Installing Prometheus and Grafana](https://github.com/hngprojects/hng_boilerplate_nextjs/wiki/Grafana-and-Prometheus-Monitoring-Setup#installing-prometheus-and-grafana)
-  * [Prometheus Installation](https://github.com/hngprojects/hng_boilerplate_nextjs/wiki/_new#prometheus-installation)
-  * [Grafana Installation](https://github.com/hngprojects/hng_boilerplate_nextjs/wiki/_new#grafana-installation)
-
-2. [Configuring the Monitoring Dashboards](https://github.com/hngprojects/hng_boilerplate_nextjs/wiki/_new#configuring-the-monitoring-dashboards)
-  * [Setting up a Server Metrics Dashboard](https://github.com/hngprojects/hng_boilerplate_nextjs/wiki/_new#setting-up-a-server-metrics-dashboard)
-  * [Setting up an Application Metrics Dashboard](https://github.com/hngprojects/hng_boilerplate_nextjs/wiki/_new#setting-up-an-application-metrics-dashboard)
-
-3. [Configuring Alerting](https://github.com/hngprojects/hng_boilerplate_nextjs/wiki/_new#configuring-alerting)
-  * [Configuring Alert Manager](https://github.com/hngprojects/hng_boilerplate_nextjs/wiki/_new#configuring-alert-manager)
-  * [Setting up Alerting on Grafana Dashboard](https://github.com/hngprojects/hng_boilerplate_nextjs/wiki/_new#setting-up-alerting-on-grafana- 
-    dashboard)
-4. [Data Retention and Access Control](https://github.com/hngprojects/hng_boilerplate_nextjs/wiki/_new#data-retention-and-access-control)
-  * [Configuring Data Retention](https://github.com/hngprojects/hng_boilerplate_nextjs/wiki/_new#configuring-data-retention)
-  * [Configuring Access Control](https://github.com/hngprojects/hng_boilerplate_nextjs/wiki/_new#configuring-access-control)
+2. [Configuring the Monitoring Dashboards](https://github.com/hngprojects/hng_boilerplate_nextjs/wiki/Grafana-and-Prometheus-Monitoring-Setup#grafana-installation)
+3. [Configuring Alerting](https://github.com/hngprojects/hng_boilerplate_nextjs/wiki/Grafana-and-Prometheus-Monitoring-Setup#configuring-the-monitoring-dashboards)
+4. [Data Retention and Access Control]()
 
 
 ## Installing Prometheus and Grafana
