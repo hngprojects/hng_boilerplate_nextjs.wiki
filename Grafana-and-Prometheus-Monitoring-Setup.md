@@ -23,8 +23,8 @@ This documentation provides a comprehensive guide on setting up Grafana and Prom
 # Table of Contents
 
 1. [Installing Prometheus and Grafana](https://github.com/hngprojects/hng_boilerplate_nextjs/wiki/Grafana-and-Prometheus-Monitoring-Setup#installing-prometheus-and-grafana)
-2. [Configuring the Monitoring Dashboards](https://github.com/hngprojects/hng_boilerplate_nextjs/wiki/Grafana-and-Prometheus-Monitoring-Setup#grafana-installation)
-3. [Configuring Alerting](https://github.com/hngprojects/hng_boilerplate_nextjs/wiki/Grafana-and-Prometheus-Monitoring-Setup#configuring-the-monitoring-dashboards)
+2. [Configuring the Monitoring Dashboards](https://github.com/hngprojects/hng_boilerplate_nextjs/wiki/Grafana-and-Prometheus-Monitoring-Setup#configuring-the-monitoring-dashboards)
+3. [Configuring Alerting](https://github.com/hngprojects/hng_boilerplate_nextjs/wiki/Grafana-and-Prometheus-Monitoring-Setup#configuring-alerting)
 4. [Data Retention and Access Control]()
 
 
@@ -341,6 +341,7 @@ echo "and that the binary files and directories exist with proper permissions."
   * Data Retention and Access Control
   * Configuring Data Retention
 
+## Set Up Data Retention Policy
 **Set Data Retention in Prometheus**:
   * Specify the data retention period in the Prometheus configuration or startup parameters (e.g., --storage.tsdb.retention.time=15d).
 
