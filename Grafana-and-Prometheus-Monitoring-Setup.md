@@ -377,6 +377,6 @@ echo "and that the binary files and directories exist with proper permissions."
   - We created a team called FE DevOps and added our team members to the team.
   - Team leads were given admin access, while other members were assigned viewer access.
 
-![image_720](https://github.com/user-attachments/assets/306e6568-e06d-4153-aa03-38637e9a6ed0)
+![image](https://github.com/user-attachments/assets/0c26553a-499a-403b-8cda-78c1913c34e4)
 
 
