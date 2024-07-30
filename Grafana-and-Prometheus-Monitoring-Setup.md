@@ -22,7 +22,7 @@ This documentation provides a comprehensive guide on setting up Grafana and Prom
 
 # Table of Contents
 
-1. [Installing Prometheus and Grafana](https://github.com/hngprojects/hng_boilerplate_nextjs/wiki/_new#installing-prometheus-and-grafana)
+1. [Installing Prometheus and Grafana](https://github.com/hngprojects/hng_boilerplate_nextjs/wiki/Grafana-and-Prometheus-Monitoring-Setup#installing-prometheus-and-grafana)
   * [Prometheus Installation](https://github.com/hngprojects/hng_boilerplate_nextjs/wiki/_new#prometheus-installation)
   * [Grafana Installation](https://github.com/hngprojects/hng_boilerplate_nextjs/wiki/_new#grafana-installation)
 
