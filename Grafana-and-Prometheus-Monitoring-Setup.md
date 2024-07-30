@@ -1,7 +1,7 @@
-# Comprehensive Monitoring Solution with Grafana and Prometheus
+# Grafana and Prometheus Monitoring Setup
 
 # Overview
-This documentation provides an in-depth guide to setting up a robust monitoring system using Grafana and Prometheus. Effective monitoring and alerting are integral to DevOps practices, helping ensure that your systems and applications operate as expected. This guide will help you establish a monitoring infrastructure to boost your confidence in system reliability and performance.
+This documentation provides a comprehensive guide on setting up Grafana and Prometheus for monitoring. It covers installation steps, configuration details, instructions for accessing and managing dashboards, and troubleshooting tips for maintaining the monitoring setup.
 
 # Objectives
 * Install and Configure Prometheus and Grafana: 
@@ -14,7 +14,7 @@ This documentation provides an in-depth guide to setting up a robust monitoring 
  
 * Set Up Alerts Based on Collected Metrics: 
 
-  Configure alerting to notify you of potential issues.
+  Configure alerting to notify team of potential issues.
 
 * Ensure Proper Data Retention and Access Control: 
   
@@ -181,103 +181,6 @@ sudo systemctl enable node_exporter
 sudo systemctl start node_exporter
 
 ```
-**Configure Grafana to Use Prometheus as a Data Source**:
-
-  * Access Grafana via your web browser (http://localhost:3000/).
-  * Navigate to Configuration > Data Sources > Add data source.
-  * Select Prometheus and set the URL to http://localhost:9090. Click Save & Test.
-
-
-**Import Node Exporter Dashboard**:
-
-  * In Grafana, go to the Dashboards page.
-  * Click the “+” icon and select “Import”.
-  * Enter Dashboard ID 1860 and click “Load”.
-  * Choose the Prometheus data source and click “Import”.
-
-### Setting up an Application Metrics Dashboard
-**Create a New Dashboard**:
-  * In Grafana, click the “+” icon and select “Dashboard”.
-  * Click “Add new panel” to begin creating visualizations.
-
-![image (1)](https://github.com/user-attachments/assets/1de17a61-efab-4ea1-b24e-284146597c8b)
-
-
-**Configure Panels**:
-  * Set Prometheus as the data source.
-  * Use Prometheus queries to visualize application metrics (e.g., request rates, error rates).
-
-![image (4)](https://github.com/user-attachments/assets/db60b1a3-d674-4a0a-870d-47735a4f2414)
-
-![image (5)](https://github.com/user-attachments/assets/08e5426e-b989-4f0b-a75f-30ddd9b31f8e)
-
-
-**Save Dashboard**:
-  * Click the Save dashboard icon, name it, and click Save.
-
-![image (6)](https://github.com/user-attachments/assets/3d7dae96-bc78-46b9-9a26-d4d5aa9a5ab9)
-
-
-## Configuring Alerting
-### Configuring Alert Manager
-**Install Alertmanager**:
-
-```sh
-wget https://github.com/prometheus/alertmanager/releases/download/v<version>/alertmanager-<version>.linux-amd64.tar.gz
-tar xvfz alertmanager-<version>.linux-amd64.tar.gz
-sudo mv alertmanager-<version>.linux-amd64/alertmanager /usr/local/bin/
-
-```
-**Create a Systemd Service File**:
-```sh
-[Unit]
-Description=Alertmanager
-After=network.target
-
-[Service]
-User=alertmanager
-ExecStart=/usr/local/bin/alertmanager --config.file=/etc/alertmanager/alertmanager.yml
-
-[Install]
-WantedBy=multi-user.target
-```
-**Enable and Start Alertmanager**:
-```sh
-sudo systemctl daemon-reload
-sudo systemctl enable alertmanager
-sudo systemctl start alertmanager
-```
-**Configure Alertmanager**:
-  * Edit /etc/alertmanager/alertmanager.yml to include your notification settings and alert routes.
-* Setting up Alerting on Grafana Dashboard
-
-**Create and Configure Alerts in Grafana**:
-  * Open the desired panel and click the Edit button.
-  * Navigate to the Alert tab and click “Create Alert”.
-  * Define conditions based on Prometheus queries (e.g., rate(myapp_request_count[1m]) > 100).
-
-**Configure Alert Evaluation and Frequency**:
-  * Set the evaluation interval (e.g., every minute) and the duration for which the alert condition must be met (e.g., 5 minutes).
-
-**Set Up Notification Channels**:
-  * Navigate to Alerting > Notification channels > New Channel.
-  * Configure the notification channel (e.g., Slack) with your webhook URL.
-
-**Link Alerts to Notification Channels**:
-  * In the alert configuration, associate the alert with the notification channel created.
-  * Data Retention and Access Control
-  * Configuring Data Retention
-
-**Set Data Retention in Prometheus**:
-  * Specify the data retention period in the Prometheus configuration or startup parameters (e.g., --storage.tsdb.retention.time=15d).
-
-**Update Prometheus Service File**:
-  * Ensure that the retention flag is included in the Prometheus service configuration.
-  * Configuring Access Control
-
-**Manage User Roles and Permissions in Grafana**:
-  * Log in to Grafana and navigate
-
 **cAdvisor**
 **Installation file**
 ```sh
@@ -314,7 +217,6 @@ sudo systemctl start prometheus node_exporter cadvisor alertmanager
 
 **Note**: You'll need to create the appropriate users and groups (prometheus, node_exporter, cadvisor, alertmanager) and ensure proper permissions for directories and files.
 ```sh
-here's the script I used to set the systemd
 #!/bin/bash
 # Check if script is run as root
 if [ "$EUID" -ne 0 ]
@@ -392,6 +294,75 @@ echo "Systemd service files have been created and services have been enabled and
 echo "Please ensure that you have created the necessary users and groups,"
 echo "and that the binary files and directories exist with proper permissions."
 ```
+**Configure Grafana to Use Prometheus as a Data Source**:
+
+  * Access Grafana via your web browser (http://localhost:3000/). Since we have an application running on port 3000, we configured Grafana to use 3050 
+   instead.
+  * Navigate to Configuration > Data Sources > Add data source.
+  * Select Prometheus and set the URL to http://localhost:9090. Click Save & Test.
+
+
+**Import Node Exporter Dashboard**:
+
+  * In Grafana, go to the Dashboards page.
+  * Click the “+” icon and select “Import”.
+  * Enter Dashboard ID 1860 and click “Load”.
+  * Choose the Prometheus data source and click “Import”.
+
+### Setting up an Application Metrics Dashboard
+**Using cAdvisor**:
+  * In Grafana, click the “+” icon and select “Dashboard”.
+  * Click “import” and the add the dashboard json or ID.
+
+![image (1)](https://github.com/user-attachments/assets/1de17a61-efab-4ea1-b24e-284146597c8b)
+
+
+**Configuring Dynamic Variables**:
+  * Go to the dashboard you want to configure dynamic variables, click the settings icon, click the variables tab, and create the dynamic variable.
+  * We chose to make a dynamic variable based on the environments of our containerized applications. e.g.(dev, staging, prod).
+
+![image (4)](https://github.com/user-attachments/assets/db60b1a3-d674-4a0a-870d-47735a4f2414)
+
+![image (5)](https://github.com/user-attachments/assets/08e5426e-b989-4f0b-a75f-30ddd9b31f8e)
+
+
+**Testing the Dynamic Variable**:
+  * From the image below, our dynamic variable lists the containers based on the environments.
+
+![image (6)](https://github.com/user-attachments/assets/3d7dae96-bc78-46b9-9a26-d4d5aa9a5ab9)
+
+
+## Configuring Alerting
+### Configuring Grafana Alerts
+
+**Create and Configure Alerts in Grafana**:
+  * Open the desired panel and click the Edit button.
+  * Navigate to the Alert tab and click “Create Alert”.
+  * Define conditions based on Prometheus queries (e.g., rate(myapp_request_count[1m]) > 100).
+
+**Configure Alert Evaluation and Frequency**:
+  * Set the evaluation interval (e.g., every minute) and the duration for which the alert condition must be met (e.g., 5 minutes).
+
+**Set Up Notification Channels**:
+  * Navigate to Alerting > Notification channels > New Channel.
+  * Configure the notification channel (e.g., Slack) with your webhook URL.
+
+**Link Alerts to Notification Channels**:
+  * In the alert configuration, associate the alert with the notification channel created.
+  * Data Retention and Access Control
+  * Configuring Data Retention
+
+**Set Data Retention in Prometheus**:
+  * Specify the data retention period in the Prometheus configuration or startup parameters (e.g., --storage.tsdb.retention.time=15d).
+
+**Update Prometheus Service File**:
+  * Ensure that the retention flag is included in the Prometheus service configuration.
+  * Configuring Access Control
+
+**Manage User Roles and Permissions in Grafana**:
+  * Log in to Grafana and navigate
+
+
 
 
 
