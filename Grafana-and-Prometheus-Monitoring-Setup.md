@@ -6,19 +6,19 @@ This documentation provides a comprehensive guide on setting up Grafana and Prom
 # Objectives
 * Install and Configure Prometheus and Grafana: 
   
-  Set up Prometheus for metric collection and Grafana for data visualization.
+* Set up Prometheus for metric collection and Grafana for data visualization.
 
 * Create and Configure Grafana Dashboards: 
   
-  Develop dashboards to visualize metrics.
+* Develop dashboards to visualize metrics.
  
 * Set Up Alerts Based on Collected Metrics: 
 
-  Configure alerting to notify team of potential issues.
+* Configure alerting to notify team of potential issues.
 
 * Ensure Proper Data Retention and Access Control: 
   
-  Manage data storage and user access.
+* Manage data storage and user access.
 
 # Table of Contents
 
@@ -146,9 +146,6 @@ sudo mv node_exporter /usr/local/bin/
 ```
 **Create a Systemd Service File**:
 ```sh
-ini
-
-
 [Unit]
 Description=Node Exporter
 Wants=network-online.target
@@ -307,18 +304,16 @@ echo "and that the binary files and directories exist with proper permissions."
 
 
 **Configuring Dynamic Variables**:
-  * Go to the dashboard you want to configure dynamic variables, click the settings icon, click the variables tab, and create the dynamic variable.
-  * We chose to make a dynamic variable based on the environments of our containerized applications. e.g.(dev, staging, prod).
+  * Navigate to the desired dashboard, click on the settings icon, select the variables tab, and create a new dynamic variable.
+  * In this case, we are creating a dynamic variable to reflect the environments of our containerized applications, such as dev, staging, and prod.
 
-![image (4)](https://github.com/user-attachments/assets/db60b1a3-d674-4a0a-870d-47735a4f2414)
-
-![image (5)](https://github.com/user-attachments/assets/08e5426e-b989-4f0b-a75f-30ddd9b31f8e)
+![image](https://github.com/user-attachments/assets/c235c487-fbcd-4590-b2cc-2ddffe68ce19)
 
 
 **Testing the Dynamic Variable**:
   * From the image below, our dynamic variable lists the containers based on the environments.
+![image](https://github.com/user-attachments/assets/c1174428-36f0-47b3-b35c-9062cfc0dd61)
 
-![image (6)](https://github.com/user-attachments/assets/3d7dae96-bc78-46b9-9a26-d4d5aa9a5ab9)
 
 ## Configuring Alerting
 ### Configuring Grafana Alerts
