@@ -312,7 +312,7 @@ echo "and that the binary files and directories exist with proper permissions."
 
 **Testing the Dynamic Variable**:
   * From the image below, our dynamic variable lists the containers based on the environments.
-![image](https://github.com/user-attachments/assets/c1174428-36f0-47b3-b35c-9062cfc0dd61)
+![image](https://github.com/user-attachments/assets/3c490a94-a4a4-4a9d-bb4f-593837a8f8f2)
 
 
 ## Configuring Alerting
