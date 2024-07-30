@@ -25,7 +25,7 @@ This documentation provides a comprehensive guide on setting up Grafana and Prom
 1. [Installing Prometheus and Grafana](https://github.com/hngprojects/hng_boilerplate_nextjs/wiki/Grafana-and-Prometheus-Monitoring-Setup#installing-prometheus-and-grafana)
 2. [Configuring the Monitoring Dashboards](https://github.com/hngprojects/hng_boilerplate_nextjs/wiki/Grafana-and-Prometheus-Monitoring-Setup#configuring-the-monitoring-dashboards)
 3. [Configuring Alerting](https://github.com/hngprojects/hng_boilerplate_nextjs/wiki/Grafana-and-Prometheus-Monitoring-Setup#configuring-alerting)
-4. [Data Retention and Access Control]()
+4. [Data Retention and Access Control](https://github.com/hngprojects/hng_boilerplate_nextjs/wiki/Grafana-and-Prometheus-Monitoring-Setup#set-up-data-retention-policy)
 
 
 ## Installing Prometheus and Grafana
