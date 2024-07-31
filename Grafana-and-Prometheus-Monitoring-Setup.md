@@ -29,90 +29,64 @@ This documentation provides a comprehensive guide on setting up Grafana and Prom
 5. [Manage Users and Roles in Grafana](https://github.com/hngprojects/hng_boilerplate_nextjs/wiki/Grafana-and-Prometheus-Monitoring-Setup#manage-user-roles-and-permissions-in-grafana)
 
 ## Installing Prometheus and Grafana
-### Prometheus Installation
-1. **Download Prometheus**: Obtain the latest version from the Prometheus website.
-2. **Extract the Archive**:
-
-```sh
-tar xvfz prometheus-*.tar.gz
 ```
+#!/bin/bash
 
-3. **Move to Installation Directory**:
+# Exit immediately if a command exits with a non-zero status
+set -e
 
-```sh
-sudo mv prometheus-* /usr/local/prometheus
-```
-4. **Create a Prometheus User**:
-```sh
-sudo useradd --no-create-home --shell /bin/false prometheus
-```
+# Update and install dependencies
+apt-get update
+apt-get install -y wget curl tar adduser libfontconfig1
 
-5. **Set Up Directories and Permissions**:
-```sh
-sudo mkdir /etc/prometheus
-sudo mkdir /var/lib/prometheus
-sudo chown prometheus:prometheus /etc/prometheus
-sudo chown prometheus:prometheus /var/lib/prometheus
-```
-6. **Copy Configuration Files**:
-```sh
-sudo cp prometheus.yml /etc/prometheus/
-sudo chown prometheus:prometheus /etc/prometheus/prometheus.yml
-```
-7. **Create a Systemd Service File**:
-```sh
-[Unit]
-Description=Prometheus
-After=network.target
+# Create users
+sudo adduser --system --group --no-create-home prometheus
+sudo adduser --system --group --no-create-home node_exporter
+sudo adduser --system --group --home /var/lib/grafana grafana
 
-[Service]
-User=prometheus
-Group=prometheus
-ExecStart=/usr/local/prometheus/prometheus --config.file=/etc/prometheus/prometheus.yml --storage.tsdb.path=/var/lib/prometheus/
+# Install Prometheus
+PROMETHEUS_VERSION="2.37.0"
+wget https://github.com/prometheus/prometheus/releases/download/v${PROMETHEUS_VERSION}/prometheus-${PROMETHEUS_VERSION}.linux-amd64.tar.gz
+tar xvf prometheus-${PROMETHEUS_VERSION}.linux-amd64.tar.gz
+cd prometheus-${PROMETHEUS_VERSION}.linux-amd64/
+sudo mv prometheus promtool /usr/local/bin/
+sudo mkdir -p /etc/prometheus /var/lib/prometheus
+sudo mv consoles/ console_libraries/ prometheus.yml /etc/prometheus/
+cd ..
+rm -rf prometheus-${PROMETHEUS_VERSION}.linux-amd64*
 
-[Install]
-WantedBy=multi-user.target
+# Set Prometheus ownership
+sudo chown -R prometheus:prometheus /etc/prometheus /var/lib/prometheus
 
-```
-8. **Enable and Start Prometheus**:
-```sh
-sudo systemctl daemon-reload
-sudo systemctl enable prometheus
-sudo systemctl start prometheus
-```
-## Grafana Installation
-### Download and Install Grafana:
-```sh
-sudo apt-get install -y apt-transport-https software-properties-common
-sudo add-apt-repository "deb https://packages.grafana.com/oss/deb stable main"
+# Install Grafana
 wget -q -O - https://packages.grafana.com/gpg.key | sudo apt-key add -
+echo "deb https://packages.grafana.com/oss/deb stable main" | sudo tee -a /etc/apt/sources.list.d/grafana.list
 sudo apt-get update
-sudo apt-get install grafana
-sudo systemctl enable grafana-server
-sudo systemctl start grafana-server
-```
-**Create a Grafana User**:
-```sh
-sudo useradd --no-create-home --shell /bin/false grafana
-```
-**Set Up Directories and Permissions:**
-```sh
-sudo chown grafana:grafana /usr/local/grafana
-```
-**Create a Systemd Service File**:
-```sh
-#!/bin/bash
-# Check if script is run as root
-if [ "$EUID" -ne 0 ]
-  then echo "Please run as root"
-  exit
-fi
-# Create systemd service file for Prometheus
-cat > /etc/systemd/system/prometheus.service <<EOL
+sudo apt-get install -y grafana
+
+# Install Node Exporter
+NODE_EXPORTER_VERSION="1.3.1"
+wget https://github.com/prometheus/node_exporter/releases/download/v${NODE_EXPORTER_VERSION}/node_exporter-${NODE_EXPORTER_VERSION}.linux-amd64.tar.gz
+tar xvf node_exporter-${NODE_EXPORTER_VERSION}.linux-amd64.tar.gz
+sudo mv node_exporter-${NODE_EXPORTER_VERSION}.linux-amd64/node_exporter /usr/local/bin/
+rm -rf node_exporter-${NODE_EXPORTER_VERSION}.linux-amd64*
+
+# Install cAdvisor (latest version as of the last update)
+CADVISOR_VERSION="v0.47.0"  # Update this to the latest version if needed
+sudo apt-get install -y libseccomp2
+wget https://github.com/google/cadvisor/releases/download/${CADVISOR_VERSION}/cadvisor-${CADVISOR_VERSION}-linux-amd64
+sudo mv cadvisor-${CADVISOR_VERSION}-linux-amd64 /usr/local/bin/cadvisor
+sudo chmod +x /usr/local/bin/cadvisor
+
+# Create systemd service files
+
+# Prometheus
+cat << EOF | sudo tee /etc/systemd/system/prometheus.service
 [Unit]
 Description=Prometheus
 Wants=network-online.target
 After=network-online.target
+
 [Service]
 User=prometheus
 Group=prometheus
@@ -122,30 +96,13 @@ ExecStart=/usr/local/bin/prometheus \
     --storage.tsdb.path /var/lib/prometheus/ \
     --web.console.templates=/etc/prometheus/consoles \
     --web.console.libraries=/etc/prometheus/console_libraries
+
 [Install]
 WantedBy=multi-user.target
-EOL
-```
-**Enable and Start Grafana**:
-```sh
-sudo systemctl daemon-reload
-sudo systemctl enable grafana
-sudo systemctl start grafana
-```
+EOF
 
-# Configuring the Monitoring Dashboards
-## Setting up a Server Metrics Dashboard
-### Install Node Exporter:
-
-Node Exporter is essential for collecting server metrics such as CPU usage, memory usage, disk I/O, and network traffic.
-```sh
-wget https://github.com/prometheus/node_exporter/releases/download/v1.3.1/node_exporter-1.3.1.linux-amd64.tar.gz
-tar xvfz node_exporter-*.tar.gz
-cd node_exporter-*
-sudo mv node_exporter /usr/local/bin/
-```
-**Create a Systemd Service File**:
-```sh
+# Node Exporter
+cat << EOF | sudo tee /etc/systemd/system/node_exporter.service
 [Unit]
 Description=Node Exporter
 Wants=network-online.target
@@ -159,126 +116,31 @@ ExecStart=/usr/local/bin/node_exporter
 
 [Install]
 WantedBy=multi-user.target
-```
-**Enable and Start Node Exporter**:
-```sh
-sudo systemctl daemon-reload
-sudo systemctl enable node_exporter
-sudo systemctl start node_exporter
+EOF
 
-```
-**cAdvisor**
-**Installation file**
-```sh
-VERSION=v0.47.0  # This was the latest stable version as of my last update
-wget https://github.com/google/cadvisor/releases/download/$VERSION/cadvisor-$VERSION-linux-amd64
-chmod +x cadvisor-$VERSION-linux-amd64
-sudo mv cadvisor-$VERSION-linux-amd64 /usr/local/bin/cadvisor
-```
-**cAdvisor (/etc/systemd/system/cadvisor.service)**:
-
-```sh
-ini
-
+# cAdvisor
+cat << EOF | sudo tee /etc/systemd/system/cadvisor.service
 [Unit]
 Description=cAdvisor
 Wants=network-online.target
 After=network-online.target
 
 [Service]
-User=cadvisor
-Group=cadvisor
+User=root
+Group=root
 Type=simple
 ExecStart=/usr/local/bin/cadvisor
 
 [Install]
 WantedBy=multi-user.target
-```
-**After creating these files, run the following commands**:
-```sh
+EOF
+
+# Reload systemd and start services
 sudo systemctl daemon-reload
-sudo systemctl enable prometheus node_exporter cadvisor alertmanager
-sudo systemctl start prometheus node_exporter cadvisor alertmanager
-```
+sudo systemctl enable prometheus node_exporter cadvisor grafana-server
+sudo systemctl start prometheus node_exporter cadvisor grafana-server
 
-**Note**: You'll need to create the appropriate users and groups (prometheus, node_exporter, cadvisor, alertmanager) and ensure proper permissions for directories and files.
-```sh
-#!/bin/bash
-# Check if script is run as root
-if [ "$EUID" -ne 0 ]
-  then echo "Please run as root"
-  exit
-fi
-# Create systemd service file for Prometheus
-cat > /etc/systemd/system/prometheus.service <<EOL
-[Unit]
-Description=Prometheus
-Wants=network-online.target
-After=network-online.target
-[Service]
-User=prometheus
-Group=prometheus
-Type=simple
-ExecStart=/usr/local/bin/prometheus \
-    --config.file /etc/prometheus/prometheus.yml \
-    --storage.tsdb.path /var/lib/prometheus/ \
-    --web.console.templates=/etc/prometheus/consoles \
-    --web.console.libraries=/etc/prometheus/console_libraries
-[Install]
-WantedBy=multi-user.target
-EOL
-# Create systemd service file for Node Exporter
-cat > /etc/systemd/system/node_exporter.service <<EOL
-[Unit]
-Description=Node Exporter
-Wants=network-online.target
-After=network-online.target
-[Service]
-User=node_exporter
-Group=node_exporter
-Type=simple
-ExecStart=/usr/local/bin/node_exporter
-[Install]
-WantedBy=multi-user.target
-EOL
-# Create systemd service file for cAdvisor
-cat > /etc/systemd/system/cadvisor.service <<EOL
-[Unit]
-Description=cAdvisor
-Wants=network-online.target
-After=network-online.target
-[Service]
-User=cadvisor
-Group=cadvisor
-Type=simple
-ExecStart=/usr/local/bin/cadvisor
-[Install]
-WantedBy=multi-user.target
-EOL
-# Create systemd service file for Alertmanager
-cat > /etc/systemd/system/alertmanager.service <<EOL
-[Unit]
-Description=Alertmanager
-Wants=network-online.target
-After=network-online.target
-[Service]
-User=alertmanager
-Group=alertmanager
-Type=simple
-ExecStart=/usr/local/bin/alertmanager \
-    --config.file=/etc/alertmanager/alertmanager.yml \
-    --storage.path=/var/lib/alertmanager
-[Install]
-WantedBy=multi-user.target
-EOL
-# Reload systemd to recognize new service files
-systemctl daemon-reload
-# Enable and start services
-systemctl enable prometheus node_exporter cadvisor alertmanager
-systemctl start prometheus node_exporter cadvisor alertmanager
-echo "Systemd service files have been created and services have been enabled and started."
-echo "Please ensure that you have created the necessary users and groups,"
-echo "and that the binary files and directories exist with proper permissions."
+echo "Installation complete. Please check the status of the services to ensure they are running correctly."
 ```
 **Configure Grafana to Use Prometheus as a Data Source**:
 
