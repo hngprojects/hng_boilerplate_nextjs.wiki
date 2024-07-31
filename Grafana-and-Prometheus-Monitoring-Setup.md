@@ -4,7 +4,7 @@
 This documentation provides a comprehensive guide on setting up Grafana and Prometheus for monitoring. It covers installation steps, configuration details, instructions for accessing and managing dashboards, and troubleshooting tips for maintaining the monitoring setup.
 
 # Objectives
-* Install and Configure Prometheus and Grafana: 
+* Install and Configure Prometheus, Grafana, Cadvisor and Node Exporter: 
   
 * Set up Prometheus for metric collection and Grafana for data visualization.
 
@@ -22,13 +22,13 @@ This documentation provides a comprehensive guide on setting up Grafana and Prom
 
 # Table of Contents
 
-1. [Installing Prometheus and Grafana](https://github.com/hngprojects/hng_boilerplate_nextjs/wiki/Grafana-and-Prometheus-Monitoring-Setup#installing-prometheus-and-grafana)
+1. [Installing Prometheus, Grafana, Cadvisor and Node Exporter](https://github.com/hngprojects/hng_boilerplate_nextjs/wiki/Grafana-and-Prometheus-Monitoring-Setup#installing-prometheus-and-grafana)
 2. [Configuring the Monitoring Dashboards](https://github.com/hngprojects/hng_boilerplate_nextjs/wiki/Grafana-and-Prometheus-Monitoring-Setup#configuring-the-monitoring-dashboards)
 3. [Configuring Alerting](https://github.com/hngprojects/hng_boilerplate_nextjs/wiki/Grafana-and-Prometheus-Monitoring-Setup#configuring-alerting)
 4. [Data Retention and Access Control](https://github.com/hngprojects/hng_boilerplate_nextjs/wiki/Grafana-and-Prometheus-Monitoring-Setup#set-up-data-retention-policy)
 5. [Manage Users and Roles in Grafana](https://github.com/hngprojects/hng_boilerplate_nextjs/wiki/Grafana-and-Prometheus-Monitoring-Setup#manage-user-roles-and-permissions-in-grafana)
 
-## Installing Prometheus and Grafana
+## Installing Prometheus, Grafana, Cadvisor and Node Exporter
 ```sh
 #!/bin/bash
 
