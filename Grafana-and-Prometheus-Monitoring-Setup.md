@@ -306,13 +306,13 @@ echo "and that the binary files and directories exist with proper permissions."
 **Configuring Dynamic Variables**:
   * Navigate to the desired dashboard, click on the settings icon, select the variables tab, and create a new dynamic variable.
   * In this case, we are creating a dynamic variable to reflect the environments of our containerized applications, such as dev, staging, and prod.
-
-![image](https://github.com/user-attachments/assets/c235c487-fbcd-4590-b2cc-2ddffe68ce19)
+![image](https://github.com/user-attachments/assets/78cd9622-c544-4215-aab3-abb9c398c500)
 
 
 **Testing the Dynamic Variable**:
   * From the image below, our dynamic variable lists the containers based on the environments.
-![image](https://github.com/user-attachments/assets/3c490a94-a4a4-4a9d-bb4f-593837a8f8f2)
+![image](https://github.com/user-attachments/assets/32a3960d-5307-4d70-bc1b-f4c8c547efb1)
+
 
 
 ## Configuring Alerting
