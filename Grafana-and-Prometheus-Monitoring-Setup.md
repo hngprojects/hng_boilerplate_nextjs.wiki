@@ -237,3 +237,82 @@ echo "Installation complete. Please check the status of the services to ensure t
 ![image](https://github.com/user-attachments/assets/0c26553a-499a-403b-8cda-78c1913c34e4)
 
 
+## Troubleshooting Tips 🔍
+### Low Disk Troubleshooting Tips
+
+When dealing with low disk space in Docker containers, consider the following steps:
+
+1. **Clean Up Unused Resources**:
+   - Use `docker system prune -a` to remove unused images, containers, networks, and volumes.
+   - Schedule this as a regular task to keep your system clean.
+
+### High CPU Troubleshooting Tips
+
+To troubleshoot high CPU usage, follow these steps:
+
+1. **Limit CPU Usage**:
+   - You can limit the CPU usage of a Docker container using the `--cpus` flag. For example:
+     ```sh
+     docker run --cpus="1.0" --name my_container <docker_image_name>
+     ```
+     Adjust the value (e.g., `1.0` for 100% of a single core) as needed.
+
+2. **Monitor with `docker stats`**:
+   - Use `docker stats` to check CPU usage. The `CPU %` column shows the percentage of the host's CPU that the container is using.
+   - If you notice high usage, investigate further.
+
+3. **Troubleshoot Inside the Container**:
+   - SSH into the container using `docker exec -it YOUR-CONTAINER-ID /bin/bash`.
+   - Run `top` to identify processes consuming CPU resources. This helps pinpoint the issue.
+
+### Container Down Troubleshooting Tips
+
+1. **Override Entrypoint with a Shell**:
+   - Create and start a container from the same failing image.
+   - Override the entrypoint with a shell (e.g., `sh` or `bash`):
+     ```sh
+     docker run -it --entrypoint sh <image_name>
+     ```
+   - This drops you into a shell session within the container, allowing you to run your script and investigate why it's exiting unexpectedly.
+
+2. **Check Container Status and Logs**:
+   - Use `docker ps -a` to find the most recent stopped container.
+   - Check its exit code. Depending on the code, you might find useful information. Check the logs too!
+
+### High Memory Troubleshooting Tips
+
+To troubleshoot high memory usage, follow these steps:
+
+1. **Identify Memory-Hungry Containers**:
+   - Use `docker stats` to find memory-intensive containers.
+
+2. **Consider Reducing the Number of Containers**:
+   - Reduce the number of containers running on the same host to alleviate memory pressure.
+
+### Troubleshooting Tips for High CPU Usage in Dynamic Environments
+
+To troubleshoot high CPU usage in dynamic environments, follow these steps:
+
+1. **Limit CPU Usage**:
+   - Limit the CPU usage of a Docker container using the `--cpus` flag. For example:
+     ```sh
+     docker run --cpus="1.0" --name my_container <docker_image_name>
+     ```
+     Adjust the value as needed.
+
+2. **Monitor with `docker stats`**:
+   - Use `docker stats` to check CPU usage. Investigate further if you notice high usage.
+
+3. **Troubleshoot Inside the Container**:
+   - SSH into the container using `docker exec -it YOUR-CONTAINER-ID /bin/bash`.
+   - Run `top` to identify processes consuming CPU resources.
+
+### Troubleshooting Tips for High Memory Usage in Dynamic Environments
+
+To troubleshoot high memory usage, follow these steps:
+
+1. **Identify Memory-Hungry Containers**:
+   - Use `docker stats` to find memory-intensive containers.
+
+2. **Consider Reducing the Number of Containers**:
+   - Reduce the number of containers running on the same host to alleviate memory pressure.
