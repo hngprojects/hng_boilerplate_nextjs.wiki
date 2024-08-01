@@ -20,6 +20,9 @@ This documentation provides a comprehensive guide on setting up Grafana and Prom
   
 * Manage data storage and user access.
 
+* Setup troubleshooting tips.
+
+
 # Table of Contents
 
 1. [Installing Prometheus, Grafana, Cadvisor and Node Exporter](https://github.com/hngprojects/hng_boilerplate_nextjs/wiki/Grafana-and-Prometheus-Monitoring-Setup#installing-prometheus-and-grafana)
